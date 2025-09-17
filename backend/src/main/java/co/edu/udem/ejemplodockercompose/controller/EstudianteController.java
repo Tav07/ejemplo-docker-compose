@@ -1,33 +1,27 @@
 package co.edu.udem.ejemplodockercompose.controller;
 
 import co.edu.udem.ejemplodockercompose.model.Estudiante;
+
 import co.edu.udem.ejemplodockercompose.service.EstudianteService;
+
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
-@CrossOrigin(origins = "*")
-@RequestMapping("api")
+@RequestMapping("/api/estudiantes")
+@CrossOrigin
 public class EstudianteController {
-    private final EstudianteService estudianteService;
+    private final EstudianteService service;
 
-    public EstudianteController(EstudianteService estudianteService) {
-        this.estudianteService = estudianteService;
+    public EstudianteController(EstudianteService service) {
+        this.service = service;
     }
 
-    @GetMapping("/saludo")
-    public String holaMundo(){
-        return "Hola Mundo";
-    }
-
-    @GetMapping("/estudiantes")
-    public List<Estudiante> getEstudiantes(){
-        return estudianteService.findAll();
-    }
-
-    @PostMapping("/estudiantes")
-    public Estudiante createEstudiante(@RequestBody Estudiante estudiante) {
-        return estudianteService.create(estudiante);
+    @PutMapping("/{id}")
+    public ResponseEntity<Estudiante> actualizar(
+            @PathVariable Long id,
+            @RequestBody Estudiante body) {
+        Estudiante actualizado = service.update(id, body);
+        return ResponseEntity.ok(actualizado);
     }
 }

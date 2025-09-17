@@ -1,48 +1,28 @@
 package co.edu.udem.ejemplodockercompose.model;
 
-
 import jakarta.persistence.*;
-import org.hibernate.annotations.UuidGenerator;
 
-@Table(name = "estudiantes")
 @Entity
+@Table(name = "estudiantes")
 public class Estudiante {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // auto-increment id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String nombres;
-    private String apellidos;
+
+    private String nombre;
     private String email;
+    private Integer semestre;
 
-    public Long getId() {
-        return id;
-    }
+    // Getters y setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
 
-    public String getNombres() {
-        return nombres;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
-
-    public String getApellidos() {
-        return apellidos;
-    }
-
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    public Integer getSemestre() { return semestre; }
+    public void setSemestre(Integer semestre) { this.semestre = semestre; }
 }

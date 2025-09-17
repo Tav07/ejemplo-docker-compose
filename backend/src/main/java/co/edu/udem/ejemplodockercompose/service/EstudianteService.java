@@ -1,25 +1,29 @@
 package co.edu.udem.ejemplodockercompose.service;
 
 import co.edu.udem.ejemplodockercompose.model.Estudiante;
+
 import co.edu.udem.ejemplodockercompose.repository.EstudianteRepository;
+
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class EstudianteService {
+    private final EstudianteRepository repo;
 
-    private EstudianteRepository estudianteRepository;
-
-    public EstudianteService(EstudianteRepository estudianteRepository) {
-        this.estudianteRepository = estudianteRepository;
+    public EstudianteService(EstudianteRepository repo) {
+        this.repo = repo;
     }
 
-    public List<Estudiante> findAll() {
-        return estudianteRepository.findAll();
-    }
+    public Estudiante update(Long id, Estudiante datos) {
+        Estudiante actual = repo.findById(id)
+                .orElseThrow(() -> new NoSuchElementException("Estudiante no encontrado: " + id));
 
-    public Estudiante create(Estudiante estudiante) {
-        return estudianteRepository.save(estudiante);
+        if (datos.getNombre() != null) actual.setNombre(datos.getNombre());
+        if (datos.getEmail() != null) actual.setEmail(datos.getEmail());
+        if (datos.getSemestre() != null) actual.setSemestre(datos.getSemestre());
+
+        return repo.save(actual);
     }
 }
